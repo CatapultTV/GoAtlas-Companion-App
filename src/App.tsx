@@ -5,7 +5,8 @@ import {
 } from "lucide-react";
 
 type Section = "home" | "dice" | "connections" | "activity" | "settings";
-type Die = { id: string; colour: string; shell: string; battery: number; connected: boolean };\ntype FontTheme = "medieval" | "sci-fi" | "casual";
+type Die = { id: string; colour: string; shell: string; battery: number; connected: boolean };
+type FontTheme = "medieval" | "sci-fi" | "casual";
 
 const initialDice: Die[] = [
   { id: "GoDice · A4", colour: "#d85b50", shell: "D20", battery: 92, connected: true },
