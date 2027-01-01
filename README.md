@@ -26,7 +26,7 @@ npm run build
 npm run dev
 ```
 
-The Vite development server previews the renderer in a browser. To launch the Electron desktop shell during development, the Electron launch script will be added with the desktop development workflow; the current CI package is the first installable desktop preview.
+Use `npm run dev` to preview the renderer in a browser, or `npm run dev:desktop` to launch the Electron desktop window with hot reload.
 
 ## Windows test builds
 
