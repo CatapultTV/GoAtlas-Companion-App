@@ -1,5 +1,28 @@
+/* AtlasVTT typefaces. Original font files and SIL OFL notices live in src/assets/fonts. */
+@font-face {
+  font-family: "Atlas Fantaisie Artistique";
+  src: url("./assets/fonts/fantaisie-artistique.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atlas Oxanium";
+  src: url("./assets/fonts/oxanium.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atlas Courier Prime";
+  src: url("./assets/fonts/courier-prime.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Arial, "Segoe UI", sans-serif;
   color: #e8dfcc;
   background: #171411;
   font-synthesis: none;
@@ -124,4 +147,19 @@ h1 { font-size: clamp(38px,4.2vw,56px); font-weight: 400; letter-spacing: -.045e
 @media (max-width: 760px) {
   .device-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dice-management-heading { align-items: flex-start; flex-direction: column; }
+}
+
+/* Atlas typography roles: UI follows a clean interface face, with Atlas' own
+   display, dice and monospaced faces reserved for their intended accents. */
+h1, .section-heading h1, .dice-management-heading h1 {
+  font-family: "Atlas Fantaisie Artistique", "Palatino Linotype", Georgia, serif;
+  letter-spacing: 0;
+}
+.device-die {
+  font-family: "Atlas Oxanium", "Segoe UI", sans-serif;
+  font-weight: 600;
+}
+.version-mark, .device-status, .device-battery, .preview-note,
+.muted-kicker, .connection-state, .device-shell > span:first-child {
+  font-family: "Atlas Courier Prime", "Courier New", monospace;
 }
