@@ -43,20 +43,20 @@ button { color: inherit; }
   padding: 22px 10px 16px; background: #211b15; border-right: 1px solid var(--line);
   transition: width .22s ease, flex-basis .22s ease; overflow: hidden;
 }
-.ribbon:hover { width: 218px; align-items: stretch; padding-left: 13px; padding-right: 13px; box-shadow: 16px 0 40px #0007; }
+.ribbon:hover { width: 218px; padding-left: 13px; padding-right: 13px; box-shadow: 16px 0 40px #0007; }
 .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; margin: 0 auto 19px; flex: 0 0 auto; }
 .brand-mark img { display: block; width: 38px; height: 38px; object-fit: contain; }
 .ribbon-rule { height: 1px; background: var(--line); margin: 0 7px 20px; }
-.ribbon nav { display: grid; gap: 8px; }
+.ribbon nav { display: grid; gap: 8px; width: 100%; }
 .nav-item {
   width: 100%; border: 1px solid transparent; background: transparent; color: #b8ad99;
   min-height: 46px; padding: 0 13px; display: flex; align-items: center; justify-content: center;
-  gap: 17px; white-space: nowrap; cursor: pointer; text-align: left; transition: .18s ease;
+  gap: 17px; white-space: nowrap; cursor: pointer; text-align: left; transition: background .18s ease, color .18s ease, border-color .18s ease, justify-content .24s ease;
 }
 .nav-item svg { display: block; flex: 0 0 20px; opacity: 1; visibility: visible; }
-.nav-item span { display: none; font-size: 14px; letter-spacing: .02em; }
+.nav-item span { display: inline-block; width: 0; overflow: hidden; opacity: 0; font-size: 14px; letter-spacing: .02em; transition: width .22s ease, opacity .16s ease; }
 .ribbon:hover .nav-item { justify-content: flex-start; }
-.ribbon:hover .nav-item span { display: inline; }
+.ribbon:hover .nav-item span { width: 120px; opacity: 1; }
 .nav-item:hover { color: #f0e5ce; background: #ffffff08; }
 .nav-item.active { color: #211b14; background: #d6c49c; border-color: #ead9b1; }
 .nav-item.active span { font-weight: bold; }
@@ -95,7 +95,7 @@ h1 { font-size: clamp(38px,4.2vw,56px); font-weight: 400; letter-spacing: -.045e
 .connection-panel p,.empty-state p { max-width: 440px; color: #a69a86; font-size: 13px; line-height: 1.6; }
 .connection-state { margin-top: 15px; color: #9d927f; font: 10px Arial,sans-serif; }
 .status-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #8caa79; margin-right: 7px; vertical-align: 1px; }
-.muted-kicker { margin-top: 18px; color: #9b8052; font: 8px Arial,sans-serif; letter-spacing: .16em; }
+
 .settings-card { border: 1px solid var(--line); background: #211b16; padding: 0 24px; }
 .setting-row { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid #b99a611c; }
 .setting-row:last-child { border: 0; }
@@ -162,4 +162,44 @@ h1, .section-heading h1, .dice-management-heading h1 {
 .version-mark, .device-status, .device-battery, .preview-note,
 .muted-kicker, .connection-state, .device-shell > span:first-child {
   font-family: "Atlas Courier Prime", "Courier New", monospace;
+}
+
+
+/* User-selectable AtlasVTT-inspired typography presets. */
+.font-theme-medieval {
+  font-family: "Atlas Courier Prime", "Courier New", monospace;
+}
+.font-theme-medieval h1,
+.font-theme-medieval h2,
+.font-theme-medieval .dice-management-heading h1 {
+  font-family: "Atlas Fantaisie Artistique", "Palatino Linotype", Georgia, serif;
+}
+.font-theme-medieval .device-die {
+  font-family: "Atlas Oxanium", "Segoe UI", sans-serif;
+}
+.font-theme-sci-fi {
+  font-family: "Atlas Oxanium", "Segoe UI", sans-serif;
+}
+.font-theme-sci-fi h1,
+.font-theme-sci-fi h2,
+.font-theme-sci-fi .dice-management-heading h1,
+.font-theme-sci-fi .device-die {
+  font-family: "Atlas Oxanium", "Segoe UI", sans-serif;
+}
+.font-theme-casual {
+  font-family: Arial, "Segoe UI", sans-serif;
+}
+.font-theme-casual h1,
+.font-theme-casual h2,
+.font-theme-casual .dice-management-heading h1,
+.font-theme-casual .device-die {
+  font-family: Arial, "Segoe UI", sans-serif;
+}
+.font-theme-casual .version-mark,
+.font-theme-casual .device-status,
+.font-theme-casual .device-battery,
+.font-theme-casual .preview-note,
+.font-theme-casual .connection-state,
+.font-theme-casual .device-shell > span:first-child {
+  font-family: Arial, "Segoe UI", sans-serif;
 }
