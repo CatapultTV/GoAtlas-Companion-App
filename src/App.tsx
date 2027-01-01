@@ -1,7 +1,7 @@
 import { useState, type CSSProperties } from "react";
 import {
   Activity, BatteryFull, Bluetooth, ChevronDown, CircleHelp, Dice5,
-  Home, Settings, ShieldCheck, Zap
+  Home, Settings, Zap
 } from "lucide-react";
 
 type Section = "home" | "dice" | "connections" | "activity" | "settings";
