@@ -32,6 +32,8 @@ describe("GoAtlas Companion UI", () => {
     expect(fontStyle).toHaveProperty("value", "sci-fi");
     const styles = readFileSync("src/styles.css", "utf8");
     expect(styles).toContain(".font-theme-sci-fi,\n.font-theme-sci-fi *,");
+    expect(styles).toContain(".font-theme-medieval *,");
+    expect(styles).toContain(".font-theme-casual *,");
     expect(screen.queryByText("Dice shell preview")).toBeNull();
   });
 
@@ -55,6 +57,14 @@ describe("GoAtlas Companion UI", () => {
     expect(tableButton.querySelector("svg")).not.toBeNull();
   });
 
+  it("uses distinct existing AtlasVTT artwork for each content tab", () => {
+    const styles = readFileSync("src/styles.css", "utf8");
+    expect(styles).toContain("src/app/assets/brand/sword.webp");
+    expect(styles).toContain("src/app/assets/looks/mediaeval.webp");
+    expect(styles).toContain("src/app/assets/looks/own.webp");
+    expect(styles).toContain("src/app/assets/looks/scifi.webp");
+  });
+
   it("shows GoDice-style device tiles, battery levels and shell controls", () => {
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: "My dice" }));
@@ -68,6 +78,7 @@ describe("GoAtlas Companion UI", () => {
     expect(screen.getByRole("button", { name: "Scan for more dice" })).toHaveProperty("disabled", true);
     expect(screen.getByText("Device discovery is not available in this UI preview.")).toBeTruthy();
     expect(screen.queryByText("Physical colour identifies each GoDice.")).toBeNull();
+    expect(document.querySelector(".info-strip")).toBeNull();
   });
 
   it("updates a device status when disconnected", () => {
