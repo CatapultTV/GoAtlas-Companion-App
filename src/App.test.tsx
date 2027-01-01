@@ -31,15 +31,18 @@ describe("GoAtlas Companion UI", () => {
     expect(screen.queryByText("Dice shell preview")).toBeNull();
   });
 
-  it("shows the plain table screen and simplified navigation", () => {
+  it("shows the full-screen waiting table and simplified navigation", () => {
     const { container } = render(<App />);
 
     const table = screen.getByRole("region", { name: "The table" });
-    expect(table.childElementCount).toBe(0);
+    expect(table).toHaveClass("table-stage");
+    expect(screen.getByRole("status").textContent).toBe("Waiting for a roll");
+    expect(table.querySelectorAll("canvas")).toHaveLength(0);
     expect(container.querySelector(".topbar")).toBeNull();
     expect(container.querySelector(".eyebrow")).toBeNull();
     expect(screen.queryByText("THE ROLLING HALL")).toBeNull();
     expect(container.querySelector(".muted-kicker")).toBeNull();
+    expect(container.querySelector(".table-waiting")).not.toBeNull();
     expect(screen.getByRole("img", { name: "AtlasVTT" })).toBeTruthy();
 
     const tableButton = screen.getByRole("button", { name: "The table" });
