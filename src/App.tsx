@@ -1,7 +1,7 @@
 import { useState, type CSSProperties } from "react";
 import {
   Activity, BatteryFull, Bluetooth, ChevronDown, CircleHelp, Dice5,
-  Home, Settings, Zap
+  Home, Settings
 } from "lucide-react";
 
 type Section = "home" | "dice" | "connections" | "activity" | "settings";
@@ -57,12 +57,22 @@ function App() {
       <main className="main-panel">
         {section === "home" && (
           <section className="table-stage" aria-label="The table">
+            <svg className="table-engraving" aria-hidden="true" viewBox="-100 -100 200 200" preserveAspectRatio="xMidYMid slice">
+              <g fill="none" stroke="currentColor">
+                {[{ r: 14.4, width: 1.1 }, { r: 18.4, width: 0.8 }, { r: 73.6, width: 1.1 }, { r: 89.6, width: 0.8 }, { r: 118, width: 1.1 }].map(({ r, width }) => <circle key={r} r={r} strokeWidth={width} />)}
+                {Array.from({ length: 24 }, (_, i) => {
+                  const angle = (i * Math.PI) / 12;
+                  const reach = i % 2 === 0 ? 148 : 86.4;
+                  return <line key={i} x1={Math.cos(angle) * 21.6} y1={Math.sin(angle) * 21.6} x2={Math.cos(angle) * reach} y2={Math.sin(angle) * reach} strokeWidth="0.8" />;
+                })}
+              </g>
+            </svg>
             <p className="table-waiting" role="status">Waiting for a roll</p>
           </section>
         )}
 
         {section === "dice" && (
-          <section className="content-view dice-management">
+          <section className="content-view section-dice dice-management">
             <div className="dice-management-heading">
               <div>
                 <h1>My dice</h1>
@@ -98,20 +108,19 @@ function App() {
               <p className="preview-note">Device discovery is not available in this UI preview.</p>
             </div>
 
-            <div className="info-strip"><Zap size={17} /><span><strong>Physical colour identifies each GoDice.</strong> The selected shell changes its virtual dice type, not its physical colour.</span></div>
           </section>
         )}
 
         {section === "connections" && (
-          <section className="content-view"><div className="section-heading"><div><h1>Connections</h1><p>Manage the dice available to your table.</p></div></div><div className="connection-panel"><div className="connection-emblem"><Bluetooth size={30} /></div><h2>Connection service is not wired yet</h2><p>This UI preview uses sample devices. Bluetooth discovery, pairing and reconnection will be added in a separate backend phase.</p><div className="connection-state"><span className="status-dot" /> {connected} sample devices marked connected</div></div></section>
+          <section className="content-view section-connections"><div className="section-heading"><div><h1>Connections</h1><p>Manage the dice available to your table.</p></div></div><div className="connection-panel"><div className="connection-emblem"><Bluetooth size={30} /></div><h2>Connection service is not wired yet</h2><p>This UI preview uses sample devices. Bluetooth discovery, pairing and reconnection will be added in a separate backend phase.</p><div className="connection-state"><span className="status-dot" /> {connected} sample devices marked connected</div></div></section>
         )}
 
         {section === "activity" && (
-          <section className="content-view"><div className="section-heading"><div><h1>Roll history</h1><p>A record of the fortunes cast at your table.</p></div></div><div className="empty-state"><div className="empty-icon"><Activity size={28} /></div><h2>No rolls recorded</h2><p>When physical dice are connected, completed rolls will appear here.</p></div></section>
+          <section className="content-view section-activity"><div className="section-heading"><div><h1>Roll history</h1><p>A record of the fortunes cast at your table.</p></div></div><div className="empty-state"><div className="empty-icon"><Activity size={28} /></div><h2>No rolls recorded</h2><p>When physical dice are connected, completed rolls will appear here.</p></div></section>
         )}
 
         {section === "settings" && (
-          <section className="content-view"><div className="section-heading"><div><h1>Settings</h1><p>Companion preferences and presentation.</p></div></div><div className="settings-card"><div className="setting-row"><div><strong>Font style</strong><small>Choose the typography used throughout GoAtlas Companion.</small></div><select aria-label="Font style" value={fontTheme} onChange={(event) => setFontTheme(event.target.value as FontTheme)}><option value="medieval">Medieval</option><option value="sci-fi">Sci-fi</option><option value="casual">Casual</option></select></div><div className="setting-row"><div><strong>Companion status</strong><small>Backend services are intentionally disabled.</small></div><span className="setting-value">UI preview</span></div></div></section>
+          <section className="content-view section-settings"><div className="section-heading"><div><h1>Settings</h1><p>Companion preferences and presentation.</p></div></div><div className="settings-card"><div className="setting-row"><div><strong>Font style</strong><small>Choose the typography used throughout GoAtlas Companion.</small></div><select aria-label="Font style" value={fontTheme} onChange={(event) => setFontTheme(event.target.value as FontTheme)}><option value="medieval">Medieval</option><option value="sci-fi">Sci-fi</option><option value="casual">Casual</option></select></div><div className="setting-row"><div><strong>Companion status</strong><small>Backend services are intentionally disabled.</small></div><span className="setting-value">UI preview</span></div></div></section>
         )}
       </main>
     </div>
