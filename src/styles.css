@@ -51,11 +51,11 @@ button { color: inherit; }
 .nav-item {
   width: 100%; border: 1px solid transparent; background: transparent; color: #b8ad99;
   min-height: 46px; padding: 0 13px; display: flex; align-items: center; justify-content: center;
-  gap: 17px; white-space: nowrap; cursor: pointer; text-align: left; transition: background .18s ease, color .18s ease, border-color .18s ease, justify-content .24s ease;
+  gap: 0; white-space: nowrap; cursor: pointer; text-align: left; transition: background .18s ease, color .18s ease, border-color .18s ease, justify-content .24s ease;
 }
 .nav-item svg { display: block; flex: 0 0 20px; opacity: 1; visibility: visible; }
 .nav-item span { display: inline-block; width: 0; overflow: hidden; opacity: 0; font-size: 14px; letter-spacing: .02em; transition: width .22s ease, opacity .16s ease; }
-.ribbon:hover .nav-item { justify-content: flex-start; }
+.ribbon:hover .nav-item { justify-content: flex-start; gap: 17px; }
 .ribbon:hover .nav-item span { width: 120px; opacity: 1; }
 .nav-item:hover { color: #f0e5ce; background: #ffffff08; }
 .nav-item.active { color: #211b14; background: #d6c49c; border-color: #ead9b1; }
