@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {
   Activity, BatteryFull, Bluetooth, ChevronDown, CircleHelp, Dice5,
-  Gem, Home, Settings, ShieldCheck, Sparkles, Wifi, Zap
+  Gem, Home, Settings, ShieldCheck, Sparkles, Zap
 } from "lucide-react";
 
 type Section = "home" | "dice" | "connections" | "activity" | "settings";
@@ -25,8 +25,6 @@ function App() {
   const [section, setSection] = useState<Section>("home");
   const [dice, setDice] = useState(initialDice);
   const [selectedShell, setSelectedShell] = useState("D20");
-  const [showSettings, setShowSettings] = useState(false);
-  const [rollCount, setRollCount] = useState(0);
 
   const connected = dice.filter((die) => die.connected).length;
   const activeDie = dice.find((die) => die.connected);
@@ -58,7 +56,7 @@ function App() {
         <header className="topbar">
           <div className="topbar-title"><span className="eyebrow">GOATLAS COMPANION</span><span className="topbar-divider">/</span><span>{nav.find((item) => item.id === section)?.label}</span></div>
           <div className="topbar-status"><span className="status-dot" /> UI preview <span className="topbar-separator">·</span> {connected} of {dice.length} dice connected</div>
-          <button className="icon-button top-settings" onClick={() => { setSection("settings"); setShowSettings(!showSettings); }} aria-label="Open settings"><Settings size={18} /></button>
+          <button className="icon-button top-settings" onClick={() => setSection("settings") } aria-label="Open settings"><Settings size={18} /></button>
         </header>
 
         {section === "home" && (
