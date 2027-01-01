@@ -224,3 +224,45 @@ h1, .section-heading h1, .dice-management-heading h1 {
   letter-spacing: .015em;
   text-align: center;
 }
+
+
+/* Keep panels quiet and consistent with the main Atlas workspace. */
+:root {
+  --line: rgba(232, 223, 204, .12);
+}
+.home-view,
+.table-stage {
+  background: #171411;
+}
+.device-panel,
+.connection-panel,
+.empty-state,
+.settings-card {
+  background: #1e1b17;
+  border-color: var(--line);
+}
+.device-tile {
+  background: #211e19;
+  border-color: var(--line);
+}
+.info-strip {
+  background: #1e1b17;
+  border-color: var(--line);
+}
+.count-seal,
+.device-count,
+.connection-emblem,
+.empty-icon {
+  border-color: rgba(232, 223, 204, .2);
+}
+.shell-picker select,
+.setting-row select,
+.select-wrap select {
+  background: #191713;
+  border-color: rgba(232, 223, 204, .18);
+}
+.small-action,
+.device-action,
+.scan-button {
+  border-color: rgba(232, 223, 204, .2);
+}
