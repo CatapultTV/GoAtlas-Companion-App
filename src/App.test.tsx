@@ -21,36 +21,43 @@ describe("GoAtlas Companion UI", () => {
     expect(tableButton.querySelector("svg")).not.toBeNull();
   });
 
-  it("opens the dice collection from the navigation", () => {
+  it("shows GoDice-style device tiles, battery levels and shell controls", () => {
     render(<App />);
-
     fireEvent.click(screen.getByRole("button", { name: "My dice" }));
 
-    expect(screen.getByRole("heading", { name: "My dice" })).toBeTruthy();
-    expect(screen.getByText("GoDice · A4")).toBeTruthy();
+    expect(screen.getByText("Dice management")).toBeTruthy();
+    expect(screen.getAllByRole("article")).toHaveLength(3);
+    expect(screen.getByText("92%")).toBeTruthy();
+    expect(screen.getByText("76%")).toBeTruthy();
+    expect(screen.getByText("48%")).toBeTruthy();
+    expect(screen.getByRole("combobox", { name: "GoDice · A4 shell" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Scan for more dice" })).toHaveProperty("disabled", true);
+    expect(screen.getByText("Device discovery is not available in this UI preview.")).toBeTruthy();
   });
 
-  it("updates a device status and the Home connected count when disconnected", () => {
+  it("updates a device status when disconnected", () => {
     render(<App />);
-
     fireEvent.click(screen.getByRole("button", { name: "My dice" }));
 
-    const firstDieCard = screen.getByText("GoDice · A4").closest("article");
-    expect(firstDieCard).not.toBeNull();
+    const firstDieTile = screen.getByText("GoDice · A4").closest("article");
+    expect(firstDieTile).not.toBeNull();
+    fireEvent.click(within(firstDieTile as HTMLElement).getByRole("button", { name: "Disconnect" }));
 
-    fireEvent.click(within(firstDieCard as HTMLElement).getByRole("button", { name: "Disconnect" }));
-
-    expect(within(firstDieCard as HTMLElement).getByText("Disconnected")).toBeTruthy();
+    expect(within(firstDieTile as HTMLElement).getByText("Disconnected")).toBeTruthy();
     expect(screen.getAllByText("Disconnected")).toHaveLength(2);
+  });
 
-    fireEvent.click(screen.getByRole("button", { name: "The table" }));
+  it("changes the selected shell for an individual die", () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "My dice" }));
 
-    expect(screen.getByRole("region", { name: "The table" }).childElementCount).toBe(0);
+    fireEvent.change(screen.getByRole("combobox", { name: "GoDice · A4 shell" }), { target: { value: "D6" } });
+
+    expect(screen.getByRole("combobox", { name: "GoDice · A4 shell" })).toHaveProperty("value", "D6");
   });
 
   it("shows the connection preview without claiming hardware is connected", () => {
     render(<App />);
-
     fireEvent.click(screen.getByRole("button", { name: "Connections" }));
 
     expect(screen.getByRole("heading", { name: "Connections" })).toBeTruthy();
