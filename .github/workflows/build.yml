@@ -1,4 +1,4 @@
-name: GoAtlas Companion — Windows build
+name: GoAtlas Companion CI
 
 on:
   push:
@@ -11,12 +11,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: companion-build-${{ github.ref }}
+  group: companion-ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  validate:
-    name: TypeScript validation and renderer build
+  quality:
+    name: Static analysis and TypeScript checks
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -30,24 +30,12 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Type-check UI
+      - name: Type-check application
         run: npm run typecheck
 
-      - name: Build UI
-        run: npm run build
-
-      - name: Upload renderer build
-        uses: actions/upload-artifact@v4
-        with:
-          name: GoAtlas-Companion-renderer
-          path: dist/
-          if-no-files-found: error
-          retention-days: 14
-
-  windows:
-    name: Package Windows installer and portable app
-    runs-on: windows-latest
-    needs: validate
+  unit-tests:
+    name: UI interaction tests
+    runs-on: ubuntu-latest
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -60,10 +48,71 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Type-check and build
+      - name: Run unit tests
+        run: npm test
+
+  dependency-audit:
+    name: Production dependency security audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+  renderer-build:
+    name: Production renderer build
+    runs-on: ubuntu-latest
+    needs: [quality, unit-tests, dependency-audit]
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build renderer
         run: npm run build
 
-      - name: Package Windows targets
+      - name: Upload renderer build
+        uses: actions/upload-artifact@v4
+        with:
+          name: GoAtlas-Companion-renderer
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
+
+  windows-package:
+    name: Windows installer and portable packaging
+    runs-on: windows-latest
+    needs: [quality, unit-tests, dependency-audit]
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build and package Windows targets
         run: npm run package:win
 
       - name: Upload Windows downloads
