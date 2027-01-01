@@ -55,7 +55,11 @@ function App() {
       </aside>
 
       <main className="main-panel">
-        {section === "home" && <section className="home-view" aria-label="The table" />}
+        {section === "home" && (
+          <section className="table-stage" aria-label="The table">
+            <p className="table-waiting" role="status">Waiting for a roll</p>
+          </section>
+        )}
 
         {section === "dice" && (
           <section className="content-view dice-management">
