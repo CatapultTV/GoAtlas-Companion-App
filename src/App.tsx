@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import {
   Activity, BatteryFull, Bluetooth, ChevronDown, CircleHelp, Dice5,
   Gem, Home, Settings, ShieldCheck, Sparkles, Zap
@@ -84,7 +84,7 @@ function App() {
             <div className="section-heading"><div><span className="eyebrow">YOUR COLLECTION</span><h1>My dice</h1><p>Every die has its own colour, character and chosen shell.</p></div><span className="count-seal">{dice.length}<small>DICE</small></span></div>
             <div className="dice-list">{dice.map((die) => (
               <article className="die-card" key={die.id}>
-                <div className="physical-die" style={{ "--die-colour": die.colour } as React.CSSProperties}><Dice5 size={34} strokeWidth={1.25} /></div>
+                <div className="physical-die" style={{ "--die-colour": die.colour } as CSSProperties}><Dice5 size={34} strokeWidth={1.25} /></div>
                 <div className="die-info"><strong>{die.id}</strong><span><i className={die.connected ? "tiny-led online" : "tiny-led"} /> {die.connected ? "Connected" : "Disconnected"}</span><div className="battery-line"><BatteryFull size={14} /> {die.battery}% battery</div></div>
                 <label className="shell-picker">SHELL<select value={die.shell} onChange={(event) => setDice((current) => current.map((item) => item.id === die.id ? { ...item, shell: event.target.value } : item))}>{["D4", "D6", "D8", "D10", "D12", "D20", "D100"].map((shell) => <option key={shell}>{shell}</option>)}</select><ChevronDown size={13} /></label>
                 <button className={die.connected ? "small-action connected-action" : "small-action"} onClick={() => toggleConnection(die.id)}>{die.connected ? "Disconnect" : "Connect"}</button>
