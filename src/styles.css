@@ -240,9 +240,6 @@ h1, .section-heading h1, .dice-management-heading h1 {
   background: #211e19;
   border-color: var(--line);
 }
-  background: #1e1b17;
-  border-color: var(--line);
-}
 .count-seal,
 .device-count,
 .connection-emblem,
