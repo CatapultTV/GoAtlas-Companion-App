@@ -7,6 +7,20 @@ afterEach(() => {
 });
 
 describe("GoAtlas Companion UI", () => {
+  it("shows the plain table screen and simplified navigation", () => {
+    const { container } = render(<App />);
+
+    const table = screen.getByRole("region", { name: "The table" });
+    expect(table.childElementCount).toBe(0);
+    expect(container.querySelector(".topbar")).toBeNull();
+    expect(container.querySelector(".eyebrow")).toBeNull();
+    expect(screen.queryByText("THE ROLLING HALL")).toBeNull();
+    expect(screen.getByRole("img", { name: "AtlasVTT" })).toBeTruthy();
+
+    const tableButton = screen.getByRole("button", { name: "The table" });
+    expect(tableButton.querySelector("svg")).not.toBeNull();
+  });
+
   it("opens the dice collection from the navigation", () => {
     render(<App />);
 
@@ -26,14 +40,12 @@ describe("GoAtlas Companion UI", () => {
 
     fireEvent.click(within(firstDieCard as HTMLElement).getByRole("button", { name: "Disconnect" }));
 
-    // The A4 card should now show its updated state. The C2 sample is
-    // already disconnected, so the page correctly contains two such labels.
     expect(within(firstDieCard as HTMLElement).getByText("Disconnected")).toBeTruthy();
     expect(screen.getAllByText("Disconnected")).toHaveLength(2);
 
     fireEvent.click(screen.getByRole("button", { name: "The table" }));
 
-    expect(screen.getByText("1 dice connected")).toBeTruthy();
+    expect(screen.getByRole("region", { name: "The table" }).childElementCount).toBe(0);
   });
 
   it("shows the connection preview without claiming hardware is connected", () => {
