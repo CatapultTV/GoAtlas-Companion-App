@@ -19,6 +19,18 @@ describe("GoAtlas Companion UI", () => {
     expect(styles).toContain('url("./assets/fonts/courier-prime.woff2")');
   });
 
+  it("offers medieval, sci-fi and casual font styles and removes the old shell preview", () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
+
+    const fontStyle = screen.getByRole("combobox", { name: "Font style" });
+    expect(fontStyle).toHaveProperty("value", "medieval");
+    expect(within(fontStyle).getAllByRole("option").map((option) => option.textContent)).toEqual(["Medieval", "Sci-fi", "Casual"]);
+    fireEvent.change(fontStyle, { target: { value: "sci-fi" } });
+    expect(fontStyle).toHaveProperty("value", "sci-fi");
+    expect(screen.queryByText("Dice shell preview")).toBeNull();
+  });
+
   it("shows the plain table screen and simplified navigation", () => {
     const { container } = render(<App />);
 
@@ -27,6 +39,7 @@ describe("GoAtlas Companion UI", () => {
     expect(container.querySelector(".topbar")).toBeNull();
     expect(container.querySelector(".eyebrow")).toBeNull();
     expect(screen.queryByText("THE ROLLING HALL")).toBeNull();
+    expect(container.querySelector(".muted-kicker")).toBeNull();
     expect(screen.getByRole("img", { name: "AtlasVTT" })).toBeTruthy();
 
     const tableButton = screen.getByRole("button", { name: "The table" });
