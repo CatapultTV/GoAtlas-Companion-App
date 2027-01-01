@@ -1,0 +1,80 @@
+name: GoAtlas Companion — Windows build
+
+on:
+  push:
+    branches: [main, ui]
+  pull_request:
+    branches: [main, ui]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: companion-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: TypeScript validation and renderer build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Type-check UI
+        run: npm run typecheck
+
+      - name: Build UI
+        run: npm run build
+
+      - name: Upload renderer build
+        uses: actions/upload-artifact@v4
+        with:
+          name: GoAtlas-Companion-renderer
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
+
+  windows:
+    name: Package Windows installer and portable app
+    runs-on: windows-latest
+    needs: validate
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Type-check and build
+        run: npm run build
+
+      - name: Package Windows targets
+        run: npm run package:win
+
+      - name: Upload Windows downloads
+        uses: actions/upload-artifact@v4
+        with:
+          name: GoAtlas-Companion-Windows
+          path: |
+            release/*.exe
+            release/*.blockmap
+            release/latest.yml
+          if-no-files-found: error
+          retention-days: 14
