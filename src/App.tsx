@@ -5,7 +5,7 @@ import {
 } from "lucide-react";
 
 type Section = "home" | "dice" | "connections" | "activity" | "settings";
-type Die = { id: string; colour: string; shell: string; battery: number; connected: boolean };
+type Die = { id: string; colour: string; shell: string; battery: number; connected: boolean };\ntype FontTheme = "medieval" | "sci-fi" | "casual";
 
 const initialDice: Die[] = [
   { id: "GoDice · A4", colour: "#d85b50", shell: "D20", battery: 92, connected: true },
@@ -24,7 +24,7 @@ const nav: { id: Section; label: string; icon: typeof Home }[] = [
 function App() {
   const [section, setSection] = useState<Section>("home");
   const [dice, setDice] = useState(initialDice);
-  const [selectedShell, setSelectedShell] = useState("D20");
+  const [fontTheme, setFontTheme] = useState<FontTheme>("medieval");
 
   const connected = dice.filter((die) => die.connected).length;
 
@@ -33,7 +33,7 @@ function App() {
   }
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell font-theme-${fontTheme}`}>
       <aside className="ribbon" aria-label="Main navigation">
         <div className="brand-mark">
           <img src="https://raw.githubusercontent.com/atlas-vtt/atlas-vtt/main/src/app/assets/brand/atlas-icon.webp" alt="AtlasVTT" />
@@ -102,11 +102,11 @@ function App() {
         )}
 
         {section === "activity" && (
-          <section className="content-view"><div className="section-heading"><div><h1>Roll history</h1><p>A record of the fortunes cast at your table.</p></div></div><div className="empty-state"><div className="empty-icon"><Activity size={28} /></div><h2>No rolls recorded</h2><p>When physical dice are connected, completed rolls will appear here.</p><span className="muted-kicker">THE CHRONICLE AWAITS ITS FIRST ENTRY</span></div></section>
+          <section className="content-view"><div className="section-heading"><div><h1>Roll history</h1><p>A record of the fortunes cast at your table.</p></div></div><div className="empty-state"><div className="empty-icon"><Activity size={28} /></div><h2>No rolls recorded</h2><p>When physical dice are connected, completed rolls will appear here.</p></div></section>
         )}
 
         {section === "settings" && (
-          <section className="content-view"><div className="section-heading"><div><h1>Settings</h1><p>Companion preferences and presentation.</p></div></div><div className="settings-card"><div className="setting-row"><div><strong>Dice shell preview</strong><small>Choose the shell shown on the Home screen.</small></div><select value={selectedShell} onChange={(event) => setSelectedShell(event.target.value)}>{["D4", "D6", "D8", "D10", "D12", "D20", "D100"].map((shell) => <option key={shell}>{shell}</option>)}</select></div><div className="setting-row"><div><strong>Animation style</strong><small>Visual animation preferences will live here.</small></div><span className="setting-value">Atlas · Classic</span></div><div className="setting-row"><div><strong>Companion status</strong><small>Backend services are intentionally disabled.</small></div><span className="setting-value">UI preview</span></div></div></section>
+          <section className="content-view"><div className="section-heading"><div><h1>Settings</h1><p>Companion preferences and presentation.</p></div></div><div className="settings-card"><div className="setting-row"><div><strong>Font style</strong><small>Choose the typography used throughout GoAtlas Companion.</small></div><select aria-label="Font style" value={fontTheme} onChange={(event) => setFontTheme(event.target.value as FontTheme)}><option value="medieval">Medieval</option><option value="sci-fi">Sci-fi</option><option value="casual">Casual</option></select></div><div className="setting-row"><div><strong>Companion status</strong><small>Backend services are intentionally disabled.</small></div><span className="setting-value">UI preview</span></div></div></section>
         )}
       </main>
     </div>
