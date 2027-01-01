@@ -203,3 +203,24 @@ h1, .section-heading h1, .dice-management-heading h1 {
 .font-theme-casual .device-shell > span:first-child {
   font-family: Arial, "Segoe UI", sans-serif;
 }
+
+
+/* Full-window Atlas dice stage. Dice are only drawn after real roll data arrives. */
+.table-stage {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #4a3020;
+}
+.table-waiting {
+  margin: 0;
+  color: rgba(235, 220, 194, .72);
+  font-family: "Atlas Fantaisie Artistique", "Palatino Linotype", Georgia, serif;
+  font-size: clamp(22px, 2.4vw, 32px);
+  font-weight: 400;
+  letter-spacing: .015em;
+  text-align: center;
+}
