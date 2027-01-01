@@ -18,6 +18,7 @@ jobs:
   quality:
     name: Static analysis and TypeScript checks
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -36,6 +37,7 @@ jobs:
   unit-tests:
     name: UI interaction tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -54,6 +56,7 @@ jobs:
   dependency-audit:
     name: Production dependency security audit
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -72,6 +75,7 @@ jobs:
   renderer-build:
     name: Production renderer build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     needs: [quality, unit-tests, dependency-audit]
     steps:
       - name: Check out source
@@ -99,6 +103,7 @@ jobs:
   windows-package:
     name: Windows installer and portable packaging
     runs-on: windows-latest
+    timeout-minutes: 30
     needs: [quality, unit-tests, dependency-audit]
     steps:
       - name: Check out source
