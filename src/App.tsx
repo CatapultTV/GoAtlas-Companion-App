@@ -57,17 +57,43 @@ function App() {
         {section === "home" && <section className="home-view" aria-label="The table" />}
 
         {section === "dice" && (
-          <section className="content-view">
-            <div className="section-heading"><div><h1>My dice</h1><p>Every die has its own colour, character and chosen shell.</p></div><span className="count-seal">{dice.length}<small>DICE</small></span></div>
-            <div className="dice-list">{dice.map((die) => (
-              <article className="die-card" key={die.id}>
-                <div className="physical-die" style={{ "--die-colour": die.colour } as CSSProperties}><Dice5 size={34} strokeWidth={1.25} /></div>
-                <div className="die-info"><strong>{die.id}</strong><span><i className={die.connected ? "tiny-led online" : "tiny-led"} /> {die.connected ? "Connected" : "Disconnected"}</span><div className="battery-line"><BatteryFull size={14} /> {die.battery}% battery</div></div>
-                <label className="shell-picker">SHELL<select value={die.shell} onChange={(event) => setDice((current) => current.map((item) => item.id === die.id ? { ...item, shell: event.target.value } : item))}>{["D4", "D6", "D8", "D10", "D12", "D20", "D100"].map((shell) => <option key={shell}>{shell}</option>)}</select><ChevronDown size={13} /></label>
-                <button className={die.connected ? "small-action connected-action" : "small-action"} onClick={() => toggleConnection(die.id)}>{die.connected ? "Disconnect" : "Connect"}</button>
-              </article>
-            ))}</div>
-            <div className="info-strip"><Zap size={17} /><span><strong>Physical colour is device identity.</strong> The shell selection controls which faces Atlas displays; it does not change the die's physical colour.</span></div>
+          <section className="content-view dice-management">
+            <div className="dice-management-heading">
+              <div>
+                <h1>My dice</h1>
+                <p>Dice management</p>
+              </div>
+              <span className="device-count">{connected} / {dice.length} connected</span>
+            </div>
+
+            <div className="device-panel">
+              <div className="device-grid">
+                {dice.map((die) => (
+                  <article className="device-tile" key={die.id}>
+                    <div className="device-die" style={{ "--die-colour": die.colour } as CSSProperties} aria-label={`${die.id} physical colour`}>
+                      <span>{die.shell.replace("D", "")}</span>
+                    </div>
+                    <strong>{die.id}</strong>
+                    <span className={die.connected ? "device-status online" : "device-status"}>{die.connected ? "Connected" : "Disconnected"}</span>
+                    <span className="device-battery"><BatteryFull size={14} /> {die.battery}%</span>
+                    <label className="device-shell">
+                      <span>Shell</span>
+                      <span className="select-wrap">
+                        <select aria-label={`${die.id} shell`} value={die.shell} onChange={(event) => setDice((current) => current.map((item) => item.id === die.id ? { ...item, shell: event.target.value } : item))}>
+                          {["D4", "D6", "D8", "D10", "D12", "D20", "D100"].map((shell) => <option key={shell}>{shell}</option>)}
+                        </select>
+                        <ChevronDown size={13} />
+                      </span>
+                    </label>
+                    <button className="device-action" onClick={() => toggleConnection(die.id)}>{die.connected ? "Disconnect" : "Connect"}</button>
+                  </article>
+                ))}
+              </div>
+              <button className="scan-button" disabled title="Device scanning will be available when the connection service is implemented">Scan for more dice</button>
+              <p className="preview-note">Device discovery is not available in this UI preview.</p>
+            </div>
+
+            <div className="info-strip"><Zap size={17} /><span><strong>Physical colour identifies each GoDice.</strong> The selected shell changes its virtual dice type, not its physical colour.</span></div>
           </section>
         )}
 
