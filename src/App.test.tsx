@@ -17,6 +17,8 @@ describe("GoAtlas Companion UI", () => {
     expect(styles).toContain('url("./assets/fonts/fantaisie-artistique.woff2")');
     expect(styles).toContain('url("./assets/fonts/oxanium.woff2")');
     expect(styles).toContain('url("./assets/fonts/courier-prime.woff2")');
+    expect(styles).toContain(".table-stage {\n  background: #171411;");
+    expect(styles).toContain(".device-panel,\n.connection-panel,\n.empty-state,\n.settings-card {\n  background: #1e1b17;");
   });
 
   it("offers medieval, sci-fi and casual font styles and removes the old shell preview", () => {
