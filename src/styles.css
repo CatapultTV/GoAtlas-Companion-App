@@ -266,3 +266,93 @@ h1, .section-heading h1, .dice-management-heading h1 {
 .scan-button {
   border-color: rgba(232, 223, 204, .2);
 }
+
+
+/* Keep ribbon icons anchored while the label area expands. */
+.nav-item {
+  position: relative;
+  justify-content: flex-start;
+  gap: 17px;
+  padding: 0 7px;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.nav-item svg { flex: 0 0 20px; }
+.nav-item span { flex: 0 0 auto; }
+.ribbon:hover .nav-item { justify-content: flex-start; }
+
+/* One selected typeface means one typeface for every text element. */
+.font-theme-medieval,
+.font-theme-medieval *,
+.font-theme-medieval *::before,
+.font-theme-medieval *::after {
+  font-family: "Atlas Fantaisie Artistique", "Palatino Linotype", Georgia, serif !important;
+}
+.font-theme-sci-fi,
+.font-theme-sci-fi *,
+.font-theme-sci-fi *::before,
+.font-theme-sci-fi *::after {
+  font-family: "Atlas Oxanium", "Segoe UI", sans-serif !important;
+}
+.font-theme-casual,
+.font-theme-casual *,
+.font-theme-casual *::before,
+.font-theme-casual *::after {
+  font-family: Arial, "Segoe UI", sans-serif !important;
+}
+
+/* AtlasVTT's original sword artwork gives each tab a quiet, varied backdrop. */
+.content-view {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 15px;
+}
+.content-view::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  top: 0;
+  right: 0;
+  width: min(70vw, 820px);
+  height: 100vh;
+  background-image: url("https://raw.githubusercontent.com/atlas-vtt/atlas-vtt/main/src/app/assets/brand/sword.webp");
+  background-repeat: no-repeat;
+  background-position: 78% 45%;
+  background-size: contain;
+  opacity: .075;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 35%, #000 72%, transparent 100%);
+}
+.section-dice::before { background-position: 88% 52%; opacity: .055; }
+.section-connections::before { background-position: 70% 38%; opacity: .07; }
+.section-activity::before { background-position: 92% 60%; opacity: .065; }
+.section-settings::before { background-position: 75% 48%; opacity: .055; }
+
+/* Rounded Atlas surfaces, including the panels and individual device cards. */
+.device-panel,
+.connection-panel,
+.empty-state,
+.settings-card { border-radius: 15px; }
+.device-tile { border-radius: 12px; }
+.setting-row select,
+.select-wrap select,
+.device-action,
+.scan-button { border-radius: 10px; }
+
+/* The table uses the same rings and rays engraving as AtlasVTT's dice-roll panel. */
+.table-stage {
+  position: relative;
+  isolation: isolate;
+  background: #171411;
+}
+.table-engraving {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #c9bda8;
+  opacity: .105;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 74% 74% at 50% 50%, #000 38%, rgb(0 0 0 / .45) 76%, transparent 100%);
+}
+.table-waiting { position: relative; z-index: 1; }
