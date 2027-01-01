@@ -20,7 +20,7 @@ describe("GoAtlas Companion UI", () => {
     render(<App />);
 
     fireEvent.click(screen.getByRole("button", { name: "My dice" }));
-    fireEvent.click(screen.getByRole("button", { name: "Disconnect" }));
+    fireEvent.click(screen.getAllByRole("button", { name: "Disconnect" })[0]);
 
     expect(screen.getByText("1 of 3 dice connected")).toBeTruthy();
     expect(screen.getByText("Disconnected")).toBeTruthy();
