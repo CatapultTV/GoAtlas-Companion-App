@@ -30,6 +30,8 @@ describe("GoAtlas Companion UI", () => {
     expect(within(fontStyle).getAllByRole("option").map((option) => option.textContent)).toEqual(["Medieval", "Sci-fi", "Casual"]);
     fireEvent.change(fontStyle, { target: { value: "sci-fi" } });
     expect(fontStyle).toHaveProperty("value", "sci-fi");
+    const styles = readFileSync("src/styles.css", "utf8");
+    expect(styles).toContain(".font-theme-sci-fi,\n.font-theme-sci-fi *,");
     expect(screen.queryByText("Dice shell preview")).toBeNull();
   });
 
@@ -45,6 +47,8 @@ describe("GoAtlas Companion UI", () => {
     expect(screen.queryByText("THE ROLLING HALL")).toBeNull();
     expect(container.querySelector(".muted-kicker")).toBeNull();
     expect(container.querySelector(".table-waiting")).not.toBeNull();
+    expect(container.querySelector(".table-engraving circle")).not.toBeNull();
+    expect(container.querySelector(".table-engraving line")).not.toBeNull();
     expect(screen.getByRole("img", { name: "AtlasVTT" })).toBeTruthy();
 
     const tableButton = screen.getByRole("button", { name: "The table" });
@@ -63,6 +67,7 @@ describe("GoAtlas Companion UI", () => {
     expect(screen.getByRole("combobox", { name: "GoDice · A4 shell" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Scan for more dice" })).toHaveProperty("disabled", true);
     expect(screen.getByText("Device discovery is not available in this UI preview.")).toBeTruthy();
+    expect(screen.queryByText("Physical colour identifies each GoDice.")).toBeNull();
   });
 
   it("updates a device status when disconnected", () => {
