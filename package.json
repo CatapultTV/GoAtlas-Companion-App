@@ -5,7 +5,8 @@
   "description": "GoAtlas Companion desktop UI",
   "main": "electron/main.cjs",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --host 127.0.0.1",
+    "dev:desktop": "concurrently -k \\"vite --host 127.0.0.1\\" \\"wait-on http://127.0.0.1:5173 && electron .\\"",
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
     "package:win": "npm run build && electron-builder --win nsis portable"
@@ -21,6 +22,8 @@
     "@vitejs/plugin-react": "4.3.4",
     "electron": "34.0.0",
     "electron-builder": "25.1.8",
+    "concurrently": "9.1.2",
+    "wait-on": "8.0.1",
     "typescript": "5.7.3",
     "vite": "6.0.7"
   },
