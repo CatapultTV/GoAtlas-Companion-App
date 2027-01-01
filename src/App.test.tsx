@@ -1,12 +1,26 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import App from "./App";
+import "./styles.css";
 
 afterEach(() => {
   cleanup();
 });
 
 describe("GoAtlas Companion UI", () => {
+  it("uses the bundled AtlasVTT typefaces for display, dice and metadata", () => {
+    render(<App />);
+    const heading = document.createElement("h1");
+    const dieNumber = document.createElement("span");
+    dieNumber.className = "device-die";
+    document.body.append(heading, dieNumber);
+
+    expect(getComputedStyle(heading).fontFamily).toContain("Atlas Fantaisie Artistique");
+    expect(getComputedStyle(dieNumber).fontFamily).toContain("Atlas Oxanium");
+    heading.remove();
+    dieNumber.remove();
+  });
+
   it("shows the plain table screen and simplified navigation", () => {
     const { container } = render(<App />);
 
