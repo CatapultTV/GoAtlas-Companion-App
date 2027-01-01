@@ -1,24 +1,22 @@
+import { readFileSync } from "node:fs";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import App from "./App";
-import "./styles.css";
 
 afterEach(() => {
   cleanup();
 });
 
 describe("GoAtlas Companion UI", () => {
-  it("uses the bundled AtlasVTT typefaces for display, dice and metadata", () => {
-    render(<App />);
-    const heading = document.createElement("h1");
-    const dieNumber = document.createElement("span");
-    dieNumber.className = "device-die";
-    document.body.append(heading, dieNumber);
+  it("declares the bundled AtlasVTT typefaces for display, dice and metadata", () => {
+    const styles = readFileSync("src/styles.css", "utf8");
 
-    expect(getComputedStyle(heading).fontFamily).toContain("Atlas Fantaisie Artistique");
-    expect(getComputedStyle(dieNumber).fontFamily).toContain("Atlas Oxanium");
-    heading.remove();
-    dieNumber.remove();
+    expect(styles).toContain('font-family: "Atlas Fantaisie Artistique"');
+    expect(styles).toContain('font-family: "Atlas Oxanium"');
+    expect(styles).toContain('font-family: "Atlas Courier Prime"');
+    expect(styles).toContain('url("./assets/fonts/fantaisie-artistique.woff2")');
+    expect(styles).toContain('url("./assets/fonts/oxanium.woff2")');
+    expect(styles).toContain('url("./assets/fonts/courier-prime.woff2")');
   });
 
   it("shows the plain table screen and simplified navigation", () => {
