@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import App from "./App";
 
@@ -16,17 +16,23 @@ describe("GoAtlas Companion UI", () => {
     expect(screen.getByText("GoDice · A4")).toBeTruthy();
   });
 
-  it("updates the connected dice count when a sample device is disconnected", () => {
+  it("updates a device status and the Home connected count when disconnected", () => {
     render(<App />);
 
     fireEvent.click(screen.getByRole("button", { name: "My dice" }));
-    fireEvent.click(screen.getAllByRole("button", { name: "Disconnect" })[0]);
 
-    expect(screen.getByText("Disconnected")).toBeTruthy();
+    const firstDieCard = screen.getByText("GoDice · A4").closest("article");
+    expect(firstDieCard).not.toBeNull();
+
+    fireEvent.click(within(firstDieCard as HTMLElement).getByRole("button", { name: "Disconnect" }));
+
+    // The A4 card should now show its updated state. The C2 sample is
+    // already disconnected, so the page correctly contains two such labels.
+    expect(within(firstDieCard as HTMLElement).getByText("Disconnected")).toBeTruthy();
+    expect(screen.getAllByText("Disconnected")).toHaveLength(2);
 
     fireEvent.click(screen.getByRole("button", { name: "The table" }));
 
-    // The Home summary is the visible count in this view.
     expect(screen.getByText("1 dice connected")).toBeTruthy();
   });
 
