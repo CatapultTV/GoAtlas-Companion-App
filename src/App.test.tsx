@@ -35,7 +35,7 @@ describe("GoAtlas Companion UI", () => {
     const { container } = render(<App />);
 
     const table = screen.getByRole("region", { name: "The table" });
-    expect(table).toHaveClass("table-stage");
+    expect(table.classList.contains("table-stage")).toBe(true);
     expect(screen.getByRole("status").textContent).toBe("Waiting for a roll");
     expect(table.querySelectorAll("canvas")).toHaveLength(0);
     expect(container.querySelector(".topbar")).toBeNull();
