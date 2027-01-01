@@ -22,15 +22,12 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-
       - name: Type-check application
         run: npm run typecheck
 
@@ -41,15 +38,12 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-
       - name: Run unit tests
         run: npm test
 
@@ -60,73 +54,35 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
 
-  renderer-build:
-    name: Production renderer build
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    needs: [quality, unit-tests, dependency-audit]
-    steps:
-      - name: Check out source
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
-
-      - name: Build renderer
-        run: npm run build
-
-      - name: Upload renderer build
-        uses: actions/upload-artifact@v4
-        with:
-          name: GoAtlas-Companion-renderer
-          path: dist/
-          if-no-files-found: error
-          retention-days: 14
-
-  windows-package:
-    name: Windows installer and portable packaging
+  windows-installer:
+    name: Build Windows installer
     runs-on: windows-latest
     timeout-minutes: 30
     needs: [quality, unit-tests, dependency-audit]
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-
-      - name: Build and package Windows targets
+      - name: Build Windows installer
         run: npm run package:win
-
-      - name: Upload Windows downloads
+      - name: Upload installer
         uses: actions/upload-artifact@v4
         with:
-          name: GoAtlas-Companion-Windows
-          path: |
-            release/*.exe
-            release/*.blockmap
-            release/latest.yml
+          name: GoAtlas-Companion-Installer
+          path: release/*.exe
           if-no-files-found: error
           retention-days: 14
