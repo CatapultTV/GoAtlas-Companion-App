@@ -82,3 +82,46 @@ h1 { font-size: clamp(38px,4.2vw,56px); font-weight: 400; letter-spacing: -.045e
 .setting-row select { color: #e0d1b2; background: #171411; border: 1px solid #765d38; padding: 9px 12px; }
 .setting-value { color: #bba477; font-size: 12px; }
 @media (max-width: 900px) { .content-view { padding-left: 28px; padding-right: 28px; }.die-card { gap: 12px; }.die-info { min-width: 120px; } }
+
+
+/* GoDice management layout, using Atlas' 10px control and 15px surface radii. */
+.content-view,
+.dice-management .device-panel,
+.device-tile,
+.info-strip,
+.connection-panel,
+.empty-state,
+.settings-card,
+.shell-picker select,
+.setting-row select,
+.small-action,
+.device-action,
+.scan-button {
+  border-radius: 10px;
+}
+.device-panel { padding: 22px; border: 1px solid var(--line); background: #211b16; }
+.dice-management-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 25px; }
+.dice-management-heading h1 { margin: 0 0 9px; }
+.dice-management-heading p { margin: 0; color: #a79b87; font: 12px Arial,sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.device-count { color: #bca77e; font: 11px Arial,sans-serif; white-space: nowrap; padding: 8px 11px; border: 1px solid var(--line); border-radius: 9999px; }
+.device-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.device-tile { min-width: 0; display: flex; flex-direction: column; align-items: center; padding: 18px 12px 14px; border: 1px solid var(--line); background: #292219; text-align: center; }
+.device-die { width: 54px; height: 54px; display: grid; place-items: center; margin-bottom: 12px; color: #201b17; background: var(--die-colour); clip-path: polygon(50% 0,94% 25%,94% 75%,50% 100%,6% 75%,6% 25%); font: 600 17px Arial,sans-serif; }
+.device-tile > strong { max-width: 100%; overflow-wrap: anywhere; font: 12px Arial,sans-serif; color: #e8dfcc; }
+.device-status { margin-top: 7px; color: #a69a86; font: 10px Arial,sans-serif; }
+.device-status.online { color: #9cbd88; }
+.device-battery { display: flex; align-items: center; gap: 5px; margin: 9px 0 13px; color: #bca77e; font: 11px Arial,sans-serif; }
+.device-shell { width: 100%; display: grid; gap: 5px; color: #968873; font: 9px Arial,sans-serif; text-align: left; text-transform: uppercase; letter-spacing: .08em; }
+.select-wrap { position: relative; display: block; }
+.select-wrap select { width: 100%; appearance: none; padding: 8px 27px 8px 9px; color: #e0d1b2; border: 1px solid #695436; background: #1b1712; font-size: 11px; }
+.select-wrap svg { position: absolute; right: 8px; top: 8px; pointer-events: none; }
+.device-action { width: 100%; margin-top: 11px; padding: 8px 7px; border: 1px solid #8b7044; color: #d5bd8b; background: transparent; font: 10px Arial,sans-serif; cursor: pointer; }
+.device-action:hover { background: #ffffff0a; }
+.scan-button { display: block; width: min(100%, 260px); margin: 20px auto 0; padding: 10px 16px; border: 1px solid #8b7044; color: #d5bd8b; background: #8b704422; font: 12px Arial,sans-serif; }
+.scan-button:disabled { opacity: .55; cursor: not-allowed; }
+.preview-note { margin: 10px 0 0; color: #887d6b; text-align: center; font: 10px Arial,sans-serif; }
+.info-strip { margin-top: 18px; }
+@media (max-width: 760px) {
+  .device-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dice-management-heading { align-items: flex-start; flex-direction: column; }
+}
