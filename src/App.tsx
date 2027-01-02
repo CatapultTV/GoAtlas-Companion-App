@@ -85,9 +85,7 @@ function App() {
               <div className="device-grid">
                 {dice.map((die) => (
                   <article className="device-tile" key={die.id}>
-                    <div className="device-die" style={{ "--die-colour": die.colour } as CSSProperties} aria-label={`${die.id} physical colour`}>
-                      <span>{die.shell.replace("D", "")}</span>
-                    </div>
+                    <div className="device-die" style={{ "--die-colour": die.colour, "--die-icon": `url(https://raw.githubusercontent.com/atlas-vtt/atlas-vtt/main/src/app/assets/dice-icons/${die.shell === "D100" ? "d10" : die.shell.toLowerCase()}.webp)` } as CSSProperties} role="img" aria-label={`${die.id} ${die.shell} die icon in its physical colour`} />
                     <strong>{die.id}</strong>
                     <span className={die.connected ? "device-status online" : "device-status"}>{die.connected ? "Connected" : "Disconnected"}</span>
                     <span className="device-battery"><BatteryFull size={14} /> {die.battery}%</span>
