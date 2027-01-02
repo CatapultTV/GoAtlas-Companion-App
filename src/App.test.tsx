@@ -71,7 +71,7 @@ describe("GoAtlas Companion UI", () => {
 
   it("centres ribbon icons and scales the radial engraving as a square", () => {
     const styles = readFileSync("src/styles.css", "utf8");
-    expect(styles).toMatch(/justify-content: center;\\s+gap: 0;\\s+padding: 0;/);
+    expect(styles).toMatch(/justify-content: center;\s+gap: 0;\s+padding: 0;/);
     expect(styles).toContain("width: min(82vmin, 900px);");
     expect(styles).toContain("height: min(82vmin, 900px);");
     expect(styles).toContain("transform: translate(-50%, -50%);");
