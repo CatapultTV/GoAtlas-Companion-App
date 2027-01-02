@@ -111,13 +111,13 @@ describe("GoAtlas Companion UI", () => {
 
     const soundEffects = screen.getByRole("checkbox", { name: "Sound effects" });
     fireEvent.click(soundEffects);
-    expect(soundEffects).not.toBeChecked();
+    expect((soundEffects as HTMLInputElement).checked).toBe(false);
     expect(screen.getByText("Off")).toBeTruthy();
 
     const engraving = screen.getByRole("checkbox", { name: "Radial engraving" });
     fireEvent.click(engraving);
-    expect(engraving).not.toBeChecked();
-    expect(screen.getByRole("region", { name: "The table" })).toHaveAttribute("data-engraving", "off");
+    expect((engraving as HTMLInputElement).checked).toBe(false);
+    expect(screen.getByRole("region", { name: "The table" }).getAttribute("data-engraving")).toBe("off");
   });
 
   it("shows GoDice-style device tiles, battery levels and shell controls", () => {
