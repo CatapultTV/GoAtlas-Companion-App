@@ -57,12 +57,29 @@ describe("GoAtlas Companion UI", () => {
     expect(tableButton.querySelector("svg")).not.toBeNull();
   });
 
-  it("uses distinct existing AtlasVTT artwork for each content tab", () => {
+  it("keeps sword artwork on My Dice only and uses original Atlas die icons", () => {
     const styles = readFileSync("src/styles.css", "utf8");
+    const appSource = readFileSync("src/App.tsx", "utf8");
+    expect(styles).toContain(".section-dice::before");
     expect(styles).toContain("src/app/assets/brand/sword.webp");
-    expect(styles).toContain("src/app/assets/looks/mediaeval.webp");
-    expect(styles).toContain("src/app/assets/looks/own.webp");
-    expect(styles).toContain("src/app/assets/looks/scifi.webp");
+    expect(styles).not.toContain("src/app/assets/looks/mediaeval.webp");
+    expect(styles).not.toContain("src/app/assets/looks/own.webp");
+    expect(styles).not.toContain("src/app/assets/looks/scifi.webp");
+    expect(appSource).toContain("src/app/assets/dice-icons/");
+    expect(styles).toContain("mask: var(--die-icon)");
+  });
+
+  it("centres ribbon icons and scales the radial engraving as a square", () => {
+    const styles = readFileSync("src/styles.css", "utf8");
+    expect(styles).toContain("justify-content: center;\\n  gap: 0;\\n  padding: 0;");
+    expect(styles).toContain("width: min(82vmin, 900px);");
+    expect(styles).toContain("height: min(82vmin, 900px);");
+    expect(styles).toContain("transform: translate(-50%, -50%);");
+  });
+
+  it("removes the native Electron menu so Alt cannot reveal it", () => {
+    const main = readFileSync("electron/main.cjs", "utf8");
+    expect(main).toContain("Menu.setApplicationMenu(null)");
   });
 
   it("shows GoDice-style device tiles, battery levels and shell controls", () => {
