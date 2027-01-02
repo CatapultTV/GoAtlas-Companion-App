@@ -60,15 +60,28 @@ function App() {
 
       <main className="main-panel">
         {section === "home" && (
-          <section className="table-stage" aria-label="The table">
-            <svg className="table-engraving" aria-hidden="true" viewBox="-160 -160 320 320" preserveAspectRatio="xMidYMid meet">
+          <section className="table-stage" aria-label="The table" data-engraving={showEngraving ? "on" : "off"}>
+            <svg className="table-engraving" aria-hidden="true" viewBox="-160 -160 320 320" preserveAspectRatio="xMidYMid meet" style={{ opacity: engravingIntensity / 100 }}>
+              <defs>
+                <radialGradient id="ray-fade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="150">
+                  <stop offset="0%" stopColor="white" />
+                  <stop offset="58%" stopColor="white" stopOpacity=".9" />
+                  <stop offset="82%" stopColor="white" stopOpacity=".35" />
+                  <stop offset="100%" stopColor="white" stopOpacity="0" />
+                </radialGradient>
+                <mask id="ray-fade-mask">
+                  <rect x="-160" y="-160" width="320" height="320" fill="url(#ray-fade)" />
+                </mask>
+              </defs>
               <g fill="none" stroke="currentColor">
                 {[{ r: 14.4, width: 1.1 }, { r: 18.4, width: 0.8 }, { r: 73.6, width: 1.1 }, { r: 89.6, width: 0.8 }, { r: 118, width: 1.1 }].map(({ r, width }) => <circle key={r} r={r} strokeWidth={width} />)}
-                <g mask="url(#ray-fade-mask)">\n                {Array.from({ length: 24 }, (_, i) => {
-                  const angle = (i * Math.PI) / 12;
-                  const reach = i % 2 === 0 ? 148 : 86.4;
-                  return <line key={i} x1={Math.cos(angle) * 21.6} y1={Math.sin(angle) * 21.6} x2={Math.cos(angle) * reach} y2={Math.sin(angle) * reach} strokeWidth="0.8" />;
-                })}
+                <g mask="url(#ray-fade-mask)">
+                  {Array.from({ length: 24 }, (_, i) => {
+                    const angle = (i * Math.PI) / 12;
+                    const reach = i % 2 === 0 ? 148 : 86.4;
+                    return <line key={i} x1={Math.cos(angle) * 21.6} y1={Math.sin(angle) * 21.6} x2={Math.cos(angle) * reach} y2={Math.sin(angle) * reach} strokeWidth="0.8" />;
+                  })}
+                </g>
               </g>
             </svg>
             <p className="table-waiting" role="status">Waiting for a roll</p>
