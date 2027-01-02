@@ -57,7 +57,7 @@ function App() {
       <main className="main-panel">
         {section === "home" && (
           <section className="table-stage" aria-label="The table">
-            <svg className="table-engraving" aria-hidden="true" viewBox="-100 -100 200 200" preserveAspectRatio="xMidYMid slice">
+            <svg className="table-engraving" aria-hidden="true" viewBox="-160 -160 320 320" preserveAspectRatio="xMidYMid meet">
               <g fill="none" stroke="currentColor">
                 {[{ r: 14.4, width: 1.1 }, { r: 18.4, width: 0.8 }, { r: 73.6, width: 1.1 }, { r: 89.6, width: 0.8 }, { r: 118, width: 1.1 }].map(({ r, width }) => <circle key={r} r={r} strokeWidth={width} />)}
                 {Array.from({ length: 24 }, (_, i) => {
