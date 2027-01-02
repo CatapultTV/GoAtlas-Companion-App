@@ -26,6 +26,10 @@ function App() {
   const [section, setSection] = useState<Section>("home");
   const [dice, setDice] = useState(initialDice);
   const [fontTheme, setFontTheme] = useState<FontTheme>("medieval");
+  const [masterVolume, setMasterVolume] = useState(65);
+  const [soundEffects, setSoundEffects] = useState(true);
+  const [showEngraving, setShowEngraving] = useState(true);
+  const [engravingIntensity, setEngravingIntensity] = useState(10);
 
   const connected = dice.filter((die) => die.connected).length;
 
@@ -60,7 +64,7 @@ function App() {
             <svg className="table-engraving" aria-hidden="true" viewBox="-160 -160 320 320" preserveAspectRatio="xMidYMid meet">
               <g fill="none" stroke="currentColor">
                 {[{ r: 14.4, width: 1.1 }, { r: 18.4, width: 0.8 }, { r: 73.6, width: 1.1 }, { r: 89.6, width: 0.8 }, { r: 118, width: 1.1 }].map(({ r, width }) => <circle key={r} r={r} strokeWidth={width} />)}
-                {Array.from({ length: 24 }, (_, i) => {
+                <g mask="url(#ray-fade-mask)">\n                {Array.from({ length: 24 }, (_, i) => {
                   const angle = (i * Math.PI) / 12;
                   const reach = i % 2 === 0 ? 148 : 86.4;
                   return <line key={i} x1={Math.cos(angle) * 21.6} y1={Math.sin(angle) * 21.6} x2={Math.cos(angle) * reach} y2={Math.sin(angle) * reach} strokeWidth="0.8" />;
@@ -118,7 +122,33 @@ function App() {
         )}
 
         {section === "settings" && (
-          <section className="content-view section-settings"><div className="section-heading"><div><h1>Settings</h1><p>Companion preferences and presentation.</p></div></div><div className="settings-card"><div className="setting-row"><div><strong>Font style</strong><small>Choose the typography used throughout GoAtlas Companion.</small></div><select aria-label="Font style" value={fontTheme} onChange={(event) => setFontTheme(event.target.value as FontTheme)}><option value="medieval">Medieval</option><option value="sci-fi">Sci-fi</option><option value="casual">Casual</option></select></div><div className="setting-row"><div><strong>Companion status</strong><small>Backend services are intentionally disabled.</small></div><span className="setting-value">UI preview</span></div></div></section>
+          <section className="content-view section-settings"><div className="section-heading"><div><h1>Settings</h1><p>Companion preferences and presentation.</p></div></div><div className="settings-layout">
+              <section className="settings-group" aria-labelledby="appearance-settings">
+                <h2 id="appearance-settings">Appearance</h2>
+                <div className="settings-card">
+                  <div className="setting-row"><div><strong>Font style</strong><small>Choose the typography used throughout GoAtlas Companion.</small></div><select aria-label="Font style" value={fontTheme} onChange={(event) => setFontTheme(event.target.value as FontTheme)}><option value="medieval">Medieval</option><option value="sci-fi">Sci-fi</option><option value="casual">Casual</option></select></div>
+                </div>
+              </section>
+              <section className="settings-group" aria-labelledby="audio-settings">
+                <h2 id="audio-settings">Audio</h2>
+                <div className="settings-card">
+                  <div className="setting-row setting-range"><div><strong>Master volume</strong><small>Volume level for future dice and interface sounds.</small></div><div className="range-control"><input aria-label="Master volume" type="range" min="0" max="100" value={masterVolume} onChange={(event) => setMasterVolume(Number(event.target.value))} /><output>{masterVolume}%</output></div></div>
+                  <div className="setting-row"><div><strong>Sound effects</strong><small>Enable dice and interface sounds when audio is available.</small></div><label className="toggle-control"><input aria-label="Sound effects" type="checkbox" checked={soundEffects} onChange={(event) => setSoundEffects(event.target.checked)} /><span>{soundEffects ? "On" : "Off"}</span></label></div>
+                  <p className="settings-note">Audio playback is not connected in this UI preview.</p>
+                </div>
+              </section>
+              <section className="settings-group" aria-labelledby="table-settings">
+                <h2 id="table-settings">The table</h2>
+                <div className="settings-card">
+                  <div className="setting-row"><div><strong>Radial engraving</strong><small>Show the decorative rings and rays behind the waiting message.</small></div><label className="toggle-control"><input aria-label="Radial engraving" type="checkbox" checked={showEngraving} onChange={(event) => setShowEngraving(event.target.checked)} /><span>{showEngraving ? "On" : "Off"}</span></label></div>
+                  <div className="setting-row setting-range"><div><strong>Engraving intensity</strong><small>Adjust the visibility of the table artwork.</small></div><div className="range-control"><input aria-label="Engraving intensity" type="range" min="0" max="30" value={engravingIntensity} onChange={(event) => setEngravingIntensity(Number(event.target.value))} /><output>{engravingIntensity}%</output></div></div>
+                </div>
+              </section>
+              <section className="settings-group" aria-labelledby="about-settings">
+                <h2 id="about-settings">About</h2>
+                <div className="settings-card"><div className="setting-row"><div><strong>Companion status</strong><small>Backend services are intentionally disabled.</small></div><span className="setting-value">UI preview</span></div></div>
+              </section>
+            </div></section>
         )}
       </main>
     </div>
