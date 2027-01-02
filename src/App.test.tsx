@@ -117,6 +117,8 @@ describe("GoAtlas Companion UI", () => {
     const engraving = screen.getByRole("checkbox", { name: "Radial engraving" });
     fireEvent.click(engraving);
     expect((engraving as HTMLInputElement).checked).toBe(false);
+
+    fireEvent.click(screen.getByRole("button", { name: "The table" }));
     expect(screen.getByRole("region", { name: "The table" }).getAttribute("data-engraving")).toBe("off");
   });
 
