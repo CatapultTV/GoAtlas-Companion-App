@@ -294,11 +294,12 @@ h1, .section-heading h1, .dice-management-heading h1 {
 /* Keep the original Atlas sword artwork exclusively on My Dice. */
 .content-view { position: relative; isolation: isolate; }
 .section-dice::before {
- content: ""; position: absolute; z-index: -1; pointer-events: none;
- top: -3%; right: -12%; width: min(76vw, 900px); height: 112%;
- background: url("https://raw.githubusercontent.com/atlas-vtt/atlas-vtt/main/src/app/assets/brand/sword.webp") no-repeat 100% 100% / contain;
- opacity: .065; mask-image: linear-gradient(90deg, transparent 0%, #000 35%, #000 78%, transparent 100%);
+ content: ""; position: fixed; z-index: 0; pointer-events: none;
+ right: 0; bottom: 0; width: min(48vw, 620px); height: 76vh;
+ background: url("https://raw.githubusercontent.com/atlas-vtt/atlas-vtt/main/src/app/assets/brand/sword.webp") no-repeat right bottom / contain;
+ opacity: .11; mask-image: linear-gradient(90deg, transparent 0%, #000 28%, #000 100%);
 }
+.section-dice > * { position: relative; z-index: 1; }
 
 /* Rounded Atlas surfaces, including the panels and individual device cards. */
 .device-panel,
