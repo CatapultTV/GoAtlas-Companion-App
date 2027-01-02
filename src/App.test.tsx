@@ -57,6 +57,13 @@ describe("GoAtlas Companion UI", () => {
     expect(tableButton.querySelector("svg")).not.toBeNull();
   });
 
+  it("places the My Dice sword artwork at the lower-right of the window", () => {
+    const styles = readFileSync("src/styles.css", "utf8");
+    expect(styles).toContain("position: fixed; z-index: 0; pointer-events: none;");
+    expect(styles).toContain("right: 0; bottom: 0; width: min(48vw, 620px); height: 76vh;");
+    expect(styles).toContain(".section-dice > * { position: relative; z-index: 1; }");
+  });
+
   it("keeps sword artwork on My Dice only and uses original Atlas die icons", () => {
     const styles = readFileSync("src/styles.css", "utf8");
     const appSource = readFileSync("src/App.tsx", "utf8");
@@ -67,6 +74,13 @@ describe("GoAtlas Companion UI", () => {
     expect(styles).not.toContain("src/app/assets/looks/scifi.webp");
     expect(appSource).toContain("src/app/assets/dice-icons/");
     expect(styles).toContain("mask: var(--die-icon)");
+  });
+
+  it("fades the radial rays towards their tips", () => {
+    const appSource = readFileSync("src/App.tsx", "utf8");
+    expect(appSource).toContain('id="ray-fade"');
+    expect(appSource).toContain('stopOpacity=".35"');
+    expect(appSource).toContain('mask="url(#ray-fade-mask)"');
   });
 
   it("centres ribbon icons and scales the radial engraving as a square", () => {
@@ -80,6 +94,30 @@ describe("GoAtlas Companion UI", () => {
   it("removes the native Electron menu so Alt cannot reveal it", () => {
     const main = readFileSync("electron/main.cjs", "utf8");
     expect(main).toContain("Menu.setApplicationMenu(null)");
+  });
+
+  it("organises settings into sections and updates audio and table preferences", () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
+
+    expect(screen.getByRole("heading", { name: "Appearance" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Audio" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "The table" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "About" })).toBeTruthy();
+
+    const volume = screen.getByRole("slider", { name: "Master volume" });
+    fireEvent.change(volume, { target: { value: "80" } });
+    expect(screen.getByText("80%")).toBeTruthy();
+
+    const soundEffects = screen.getByRole("checkbox", { name: "Sound effects" });
+    fireEvent.click(soundEffects);
+    expect(soundEffects).not.toBeChecked();
+    expect(screen.getByText("Off")).toBeTruthy();
+
+    const engraving = screen.getByRole("checkbox", { name: "Radial engraving" });
+    fireEvent.click(engraving);
+    expect(engraving).not.toBeChecked();
+    expect(screen.getByRole("region", { name: "The table" })).toHaveAttribute("data-engraving", "off");
   });
 
   it("shows GoDice-style device tiles, battery levels and shell controls", () => {
