@@ -1,4 +1,4 @@
-const { app, BrowserWindow } = require("electron");
+const { app, BrowserWindow, Menu } = require("electron");
 const path = require("node:path");
 
 function createWindow() {
@@ -24,6 +24,8 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
+  // The companion uses its own ribbon, not Electron's native menu.
+  Menu.setApplicationMenu(null);
   createWindow();
   app.on("activate", () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
