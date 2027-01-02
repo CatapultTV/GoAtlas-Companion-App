@@ -333,3 +333,22 @@ h1, .section-heading h1, .dice-management-heading h1 {
 
 /* AtlasVTT die silhouettes, tinted by each physical device colour. */
 .device-die { width: 62px; height: 62px; flex: 0 0 62px; margin-bottom: 12px; background-color: var(--die-colour); -webkit-mask: var(--die-icon) center / contain no-repeat; mask: var(--die-icon) center / contain no-repeat; clip-path: none; }
+
+
+/* Settings are grouped by purpose so preferences remain easy to scan. */
+.settings-layout { display: grid; gap: 28px; }
+.settings-group h2 { margin: 0 0 11px; color: #c7b38b; font-size: 17px; font-weight: 400; letter-spacing: .02em; }
+.settings-group .settings-card { padding: 0 24px; }
+.settings-group .setting-row { min-height: 78px; }
+.setting-range { gap: 28px; }
+.range-control { display: flex; align-items: center; gap: 13px; width: min(290px, 48%); }
+.range-control input { width: 100%; accent-color: #b99a61; cursor: pointer; }
+.range-control output { min-width: 43px; color: #d6c49c; font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; }
+.toggle-control { display: inline-flex; align-items: center; gap: 9px; color: #d6c49c; font-size: 12px; cursor: pointer; }
+.toggle-control input { width: 16px; height: 16px; accent-color: #b99a61; }
+.settings-note { margin: -2px 0 15px; color: #817765; font-size: 10px; }
+.table-stage[data-engraving="off"] .table-engraving { display: none; }
+@media (max-width: 680px) {
+  .setting-range { align-items: flex-start; flex-direction: column; justify-content: center; padding: 16px 0; }
+  .range-control { width: 100%; }
+}
